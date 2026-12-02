@@ -50,6 +50,12 @@ export const BANK_ACCOUNTS = [
     tipo: "Tarjeta",
     valor: "5204164360110891",
   },
+  {
+    banco: "BBVA",
+    titular: "Daniela García Bravo",
+    tipo: "Tarjeta",
+    valor: "4152314632620822",
+  },
 ];
 
 export const AMAZON_WISHLIST_URL = "https://www.amazon.com.mx/hz/wishlist/ls/2Y2P7BKUX933H?ref_=wl_share";
