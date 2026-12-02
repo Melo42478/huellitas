@@ -13,7 +13,12 @@ export default function DonateModal({ dogName }: DonateModalProps) {
   if (!isOpen) return null;
 
   const displayName = donateName || dogName;
-  const title = donateId === "__general__" ? "Donación general" : `Donar a ${displayName}`;
+  const isSponsor = donateId === "__apadrina__";
+  const title = isSponsor
+    ? "Apadrina"
+    : donateId === "__general__"
+      ? "Donación general"
+      : `Donar a ${displayName}`;
 
   return (
     <div
@@ -37,7 +42,9 @@ export default function DonateModal({ dogName }: DonateModalProps) {
 
         {/* Description */}
         <p className="text-text-secondary2 text-sm mb-4.5">
-          Elige tu método preferido de transferencia o compra un producto en Amazon.
+          {isSponsor
+            ? "Elige una cuenta para hacer tu transferencia o depósito."
+            : "Elige tu método preferido de transferencia o compra un producto en Amazon."}
         </p>
 
         {/* Payment methods */}
@@ -74,8 +81,8 @@ export default function DonateModal({ dogName }: DonateModalProps) {
             </div>
           ))}
 
-          {/* Amazon Wishlist */}
-          <a
+          {/* Amazon Wishlist (no aplica a apadrinar: ahí solo se dona dinero) */}
+          {!isSponsor && <a
             href={AMAZON_WISHLIST_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -89,7 +96,7 @@ export default function DonateModal({ dogName }: DonateModalProps) {
               <div className="text-text-muted text-xs">Compra de nuestra lista en Amazon</div>
             </div>
             <span className="text-teal font-display font-extrabold text-sm flex-shrink-0">→</span>
-          </a>
+          </a>}
         </div>
 
         {/* Note */}

@@ -35,6 +35,15 @@ export const ADOPT_STEPS = [
   },
 ];
 
+export const SPONSOR_OPTIONS = [
+  { icon: "food", label: "Alimentación", price: "$700", unit: "al mes", bg: "#f4c9cf", color: "#c9463f" },
+  { icon: "home", label: "Hogar temporal / pensión", price: "$100", unit: "por noche", bg: "#c3d7ef", color: "#3d6ea8" },
+  { icon: "paw", label: "Esterilización", price: "$600", unit: "", bg: "#cfe3d4", color: "#3d7a4e" },
+  { icon: "vaccine", label: "Vacunas", price: "$1,200", unit: "esquema completo", bg: "#fbe3b8", color: "#c7791f" },
+  { icon: "worm", label: "Desparasitación", price: "$300", unit: "", bg: "#e2d3f0", color: "#8467a8" },
+  { icon: "heart", label: "Rescate completo", price: "$3,500", unit: "", bg: "#f4c9cf", color: "#c9463f" },
+];
+
 export const DONATE_AMOUNTS = [100, 200, 500, 1000];
 
 export const BANK_ACCOUNTS = [

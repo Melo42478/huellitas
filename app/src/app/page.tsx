@@ -4,6 +4,7 @@ import HeroSection from "@/components/home/HeroSection";
 import RescueStepsCard from "@/components/shared/RescueStepsCard";
 import StatsBar from "@/components/home/StatsBar";
 import FeaturedDogs from "@/components/home/FeaturedDogs";
+import SponsorSection from "@/components/home/SponsorSection";
 
 export default async function Home() {
   const allDogs = await getDogs();
@@ -44,6 +45,9 @@ export default async function Home() {
           </div>
         )}
       </section>
+
+      {/* Apadrina */}
+      <SponsorSection />
 
       {/* About teaser */}
       <section className="max-w-content mx-auto px-5 py-12 md2:py-16">
