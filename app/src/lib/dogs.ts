@@ -20,7 +20,14 @@ export async function getDogs(filter?: string) {
     return [];
   }
 
-  return (data || []) as Dog[];
+  // En adopción primero, en tratamiento después y adoptados al final;
+  // dentro de cada grupo, del más reciente al más antiguo.
+  const rank: Record<string, number> = { adopcion: 0, tratamiento: 1, adoptado: 2 };
+  return ((data || []) as Dog[]).sort(
+    (a, b) =>
+      (rank[a.estado] ?? 1) - (rank[b.estado] ?? 1) ||
+      b.created_at.localeCompare(a.created_at)
+  );
 }
 
 export async function getDogById(id: string) {
