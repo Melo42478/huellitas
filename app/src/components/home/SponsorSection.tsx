@@ -36,47 +36,47 @@ export default function SponsorSection() {
 
   return (
     <section id="apadrina" className="max-w-content mx-auto px-5 py-12 md2:py-16">
-      <div className="bg-surface border border-border rounded-card shadow-card p-7 md2:p-11 grid grid-cols-1 md2:grid-cols-[5fr_6fr] gap-7 md2:gap-12 items-center">
+      <div className="bg-surface border border-border rounded-card shadow-card p-8 md2:p-14 grid grid-cols-1 md2:grid-cols-[5fr_6fr] gap-8 md2:gap-14 items-center">
         {/* Intro */}
         <div>
-          <div className="inline-block bg-purple-soft text-purple-dark font-display font-extrabold text-xs px-3.5 py-1.5 rounded-pill mb-3.5">
+          <div className="inline-block bg-purple-soft text-purple-dark font-display font-extrabold text-sm px-4 py-2 rounded-pill mb-4">
             Apadrina
           </div>
-          <h2 className="font-display font-extrabold text-3xl text-text">
+          <h2 className="font-display font-extrabold text-3xl md2:text-5xl md2:leading-[1.08] text-text">
             Opciones de apadrinamiento
           </h2>
-          <p className="text-text-secondary2 text-base leading-relaxed mt-3.5">
+          <p className="text-text-secondary2 text-lg md2:text-xl leading-relaxed mt-4">
             Si no puedes adoptar, puedes ayudar a un peludito a salir adelante. Elige a qué quieres
             aportar; <b style={{ color: "#EF9BB4" }}>cada donación, grande o pequeña,</b> nos ayuda
             a seguir rescatando.
           </p>
           <button
             onClick={() => openDonate("__apadrina__", "", 200)}
-            className="mt-6 w-full md2:w-auto bg-teal hover:bg-teal-dark text-white font-display font-extrabold text-lg px-7 py-3 rounded-pill transition-colors cursor-pointer"
+            className="mt-7 w-full md2:w-auto bg-teal hover:bg-teal-dark text-white font-display font-extrabold text-xl px-9 py-3.5 rounded-pill transition-colors cursor-pointer"
           >
             Quiero apadrinar ♥
           </button>
-          <p className="text-text-muted text-sm mt-3">
+          <p className="text-text-muted text-base mt-3">
             Te mostramos las cuentas para tu transferencia o depósito.
           </p>
         </div>
 
         {/* Price list */}
-        <div className="bg-bg border border-border rounded-[18px] px-4 md2:px-5.5 py-1">
+        <div className="bg-bg border border-border rounded-[18px] px-4 md2:px-7 py-2">
           {SPONSOR_OPTIONS.map((o, i) => (
             <div
               key={o.label}
-              className={`grid grid-cols-[44px_minmax(0,1fr)_auto] sm2:grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 sm2:gap-4 py-3.5 ${
+              className={`grid grid-cols-[48px_minmax(0,1fr)_auto] sm2:grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 sm2:gap-5 py-4 sm2:py-5 ${
                 i > 0 ? "border-t border-dashed border-border" : ""
               }`}
             >
               <div
-                className="w-11 h-11 sm2:w-13 sm2:h-13 rounded-full grid place-items-center"
+                className="w-12 h-12 sm2:w-16 sm2:h-16 rounded-full grid place-items-center"
                 style={{ background: o.bg, color: o.color }}
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="w-6 h-6"
+                  className="w-6 h-6 sm2:w-8 sm2:h-8"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}
@@ -87,14 +87,14 @@ export default function SponsorSection() {
                   {ICON_PATHS[o.icon]}
                 </svg>
               </div>
-              <h3 className="font-display font-extrabold text-lg leading-tight text-text">{o.label}</h3>
+              <h3 className="font-display font-extrabold text-lg sm2:text-xl leading-tight text-text">{o.label}</h3>
               <div
-                className="text-right font-display font-extrabold text-xl sm2:text-[22px] leading-none whitespace-nowrap tabular-nums"
+                className="text-right font-display font-extrabold text-xl sm2:text-[28px] leading-none whitespace-nowrap tabular-nums"
                 style={{ color: o.color }}
               >
                 {o.price}
                 {o.unit && (
-                  <small className="block font-body font-bold text-xs text-text-muted mt-1">{o.unit}</small>
+                  <small className="block font-body font-bold text-sm text-text-muted mt-1">{o.unit}</small>
                 )}
               </div>
             </div>
