@@ -33,3 +33,14 @@ export interface Movimiento {
   fecha: string;
   created_at: string;
 }
+
+export interface EventItem {
+  id: string;
+  title: string;
+  event_date: string;
+  place: string;
+  description: string;
+  photos: string[];
+  cover: string | null;
+  created_at: string;
+}

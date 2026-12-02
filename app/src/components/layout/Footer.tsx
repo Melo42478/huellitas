@@ -6,6 +6,7 @@ const navLinks = [
   { href: "/galeria", label: "Perritos" },
   { href: "/quienes", label: "Quiénes somos" },
   { href: "/adoptar", label: "Cómo adoptar" },
+  { href: "/eventos", label: "Eventos" },
   { href: "/donaciones", label: "Donaciones" },
 ];
 

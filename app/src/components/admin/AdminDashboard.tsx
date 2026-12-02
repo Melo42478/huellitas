@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/browser";
 import DogForm from "./DogForm";
 import DogList from "./DogList";
+import EventAdmin from "./EventAdmin";
 import { useState } from "react";
 import type { Dog } from "@/lib/types";
 
@@ -14,6 +15,7 @@ export default function AdminDashboard({
   initialDogs,
 }: AdminDashboardProps) {
   const [dogs, setDogs] = useState(initialDogs);
+  const [tab, setTab] = useState<"perritos" | "eventos">("perritos");
 
   const handleLogout = async () => {
     const supabase = createClient();
@@ -38,8 +40,25 @@ export default function AdminDashboard({
         </div>
       </div>
 
+      {/* Tabs */}
+      <div className="px-5 pt-6 flex gap-2">
+        {(["perritos", "eventos"] as const).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            aria-pressed={tab === t}
+            className={`font-display font-extrabold text-sm px-5 py-2 rounded-pill border cursor-pointer ${tab === t ? "bg-teal text-white border-teal" : "bg-surface text-text-secondary2 border-border"}`}
+          >
+            {t === "perritos" ? "Perritos" : "Eventos"}
+          </button>
+        ))}
+      </div>
+
       {/* Content */}
       <div className="max-w-full px-5 py-8">
+        {tab === "eventos" ? (
+          <EventAdmin />
+        ) : (
         <div className="space-y-8">
           <DogForm onDogAdded={(newDog) => setDogs([...dogs, newDog])} />
           <DogList
@@ -52,6 +71,7 @@ export default function AdminDashboard({
             }
           />
         </div>
+        )}
       </div>
     </div>
   );

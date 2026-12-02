@@ -6,6 +6,7 @@ const links = [
   { href: "/adoptar", label: "Cómo adoptar" },
   { href: "/donaciones", label: "Donar" },
   { href: "/historias", label: "Historias" },
+  { href: "/eventos", label: "Eventos" },
   { href: "/contacto", label: "Contacto" },
 ];
 

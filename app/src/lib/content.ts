@@ -45,7 +45,7 @@ export const BANK_ACCOUNTS = [
     valor: "014680605707418748",
   },
   {
-    banco: "Santander",
+    banco: "Banamex",
     titular: "Analia Susugar",
     tipo: "Tarjeta",
     valor: "5204164360110891",
