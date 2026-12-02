@@ -3,11 +3,11 @@ import { getDogs } from "@/lib/dogs";
 import HeroSection from "@/components/home/HeroSection";
 import RescueStepsCard from "@/components/shared/RescueStepsCard";
 import StatsBar from "@/components/home/StatsBar";
-import DogCard from "@/components/dogs/DogCard";
+import FeaturedDogs from "@/components/home/FeaturedDogs";
 
 export default async function Home() {
   const allDogs = await getDogs();
-  const adoptionDogs = allDogs.filter((d) => d.estado === "adopcion").slice(0, 3);
+  const adoptionDogs = allDogs.filter((d) => d.estado === "adopcion");
   const adoptedCount = allDogs.filter((d) => d.estado === "adoptado").length;
   const totalRescued = allDogs.length;
 
@@ -37,11 +37,7 @@ export default async function Home() {
         </div>
 
         {adoptionDogs.length > 0 ? (
-          <div className="grid grid-cols-1 md2:grid-cols-2 lg:grid-cols-3 gap-5 md2:gap-6">
-            {adoptionDogs.map((dog) => (
-              <DogCard key={dog.id} dog={dog} />
-            ))}
-          </div>
+          <FeaturedDogs dogs={adoptionDogs} />
         ) : (
           <div className="text-center py-8 text-text-muted">
             <p>No hay perritos disponibles para adopción en este momento.</p>

@@ -5,6 +5,7 @@ import type { Dog } from "@/lib/types";
 import DogCard from "@/components/dogs/DogCard";
 import EmptyState from "@/components/ui/EmptyState";
 import PaginationControls from "./PaginationControls";
+import { useShuffledDogs } from "@/lib/useShuffledDogs";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -12,7 +13,8 @@ interface GaleriaClientProps {
   dogs: Dog[];
 }
 
-export default function GaleriaClient({ dogs }: GaleriaClientProps) {
+export default function GaleriaClient({ dogs: serverDogs }: GaleriaClientProps) {
+  const { dogs, ready } = useShuffledDogs(serverDogs);
   const [currentPage, setCurrentPage] = useState(1);
 
   const totalPages = Math.ceil(dogs.length / ITEMS_PER_PAGE);
@@ -32,7 +34,7 @@ export default function GaleriaClient({ dogs }: GaleriaClientProps) {
     <>
       {currentDogs.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 md2:grid-cols-2 lg:grid-cols-3 gap-5 md2:gap-6">
+          <div className={`grid grid-cols-1 md2:grid-cols-2 lg:grid-cols-3 gap-5 md2:gap-6 ${ready ? "" : "opacity-0"}`}>
             {currentDogs.map((dog) => (
               <DogCard key={dog.id} dog={dog} />
             ))}
