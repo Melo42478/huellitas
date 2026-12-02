@@ -40,9 +40,9 @@ export default function DonacionesClient({
             <div key={dog.id} className="bg-surface border border-border rounded-row p-4 flex gap-3.5 items-stretch">
               {/* Photo */}
               <div className="w-[82px] h-[82px] rounded-row flex-shrink-0 overflow-hidden">
-                {dog.ahora ? (
+                {dog.portada || dog.ahora || dog.antes ? (
                   <Image
-                    src={dog.ahora}
+                    src={(dog.portada || dog.ahora || dog.antes) as string}
                     alt={dog.name}
                     width={82}
                     height={82}
