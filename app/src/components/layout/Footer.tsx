@@ -34,7 +34,7 @@ export default function Footer() {
             <span className="font-display font-extrabold text-[22px]">Huellitas Arcoíris</span>
           </div>
           <p className="opacity-90 text-sm leading-relaxed max-w-xs">
-            Grupo de rescate sin ánimo de lucro. Rescatamos, curamos y buscamos familias de arcoíris para cada huella.
+            Grupo de rescate sin fines de lucro. Rescatamos, curamos y buscamos familias de arcoíris para cada huella.
           </p>
         </div>
 
@@ -77,12 +77,6 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/20 px-5 py-4 flex flex-col md2:flex-row flex-wrap gap-2 items-center justify-center md2:justify-center text-center text-xs opacity-75">
         <span>© {new Date().getFullYear()} Huellitas Arcoíris · Hecho con ♥ para los que no tienen voz</span>
-        <Link
-          href="/admin"
-          className="opacity-90 hover:opacity-100 border border-white/35 px-3 py-1 rounded-pill font-display font-extrabold text-xs"
-        >
-          Acceso administrador
-        </Link>
       </div>
     </footer>
   );

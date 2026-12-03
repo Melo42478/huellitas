@@ -16,7 +16,7 @@ export default async function Home() {
     { label: "perritos rescatados", value: totalRescued.toString(), color: "#16808A" },
     { label: "con familia nueva", value: adoptedCount.toString(), color: "#6FA84E" },
     { label: "vacunados y esterilizados", value: "100%", color: "#EF9BB4" },
-    { label: "ánimo de lucro", value: "0", color: "#B394D4" },
+    { label: "sin fines de lucro", value: "100%", color: "#B394D4" },
   ];
 
   return (
@@ -61,7 +61,7 @@ export default async function Home() {
               Vecinos y vecinas con una misión de arcoíris
             </h2>
             <p className="text-text-secondary2 text-lg md2:text-xl leading-relaxed mb-4">
-              Somos un grupo <b>sin ánimo de lucro</b> que ayuda a animalitos en situación de calle,
+              Somos un grupo <b>sin fines de lucro</b> que ayuda a animalitos en situación de calle,
               maltrato, abandono, sin comida, sin hogar o con enfermedades.
             </p>
             <p className="text-text-secondary2 text-lg md2:text-xl leading-relaxed">

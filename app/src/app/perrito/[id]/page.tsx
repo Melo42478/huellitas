@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getDogById } from "@/lib/dogs";
 import { paras, showDonate } from "@/lib/helpers";
@@ -11,6 +12,34 @@ import StatusBadge from "@/components/dogs/StatusBadge";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const dog = await getDogById(id);
+  if (!dog) return { title: "Perrito no encontrado — Huellitas Arcoíris" };
+
+  const { before, after } = getBeforeAfter(dog.id);
+  const photo = dog.portada || dog.ahora || dog.antes || after || before;
+  const verb =
+    dog.estado === "adopcion" ? "busca un hogar" : dog.estado === "tratamiento" ? "está en recuperación" : "ya encontró familia";
+  const title = `${dog.name} ${verb} — Huellitas Arcoíris`;
+  const description =
+    paras(dog.historia)[0]?.slice(0, 180) || `Conoce la historia de ${dog.name}, rescatado en Querétaro.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      siteName: "Huellitas Arcoíris",
+      locale: "es_MX",
+      images: [{ url: photo || "/opengraph-image", alt: dog.name }],
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function PerritoPage({ params }: PageProps) {

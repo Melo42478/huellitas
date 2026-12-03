@@ -4,10 +4,9 @@ import { useState } from "react";
 import type { Dog } from "@/lib/types";
 import DogCard from "@/components/dogs/DogCard";
 import EmptyState from "@/components/ui/EmptyState";
-import PaginationControls from "./PaginationControls";
 import { useShuffledDogs } from "@/lib/useShuffledDogs";
 
-const ITEMS_PER_PAGE = 12;
+const BATCH_SIZE = 12;
 
 interface GaleriaClientProps {
   dogs: Dog[];
@@ -15,40 +14,35 @@ interface GaleriaClientProps {
 
 export default function GaleriaClient({ dogs: serverDogs }: GaleriaClientProps) {
   const { dogs, ready } = useShuffledDogs(serverDogs);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
 
-  const totalPages = Math.ceil(dogs.length / ITEMS_PER_PAGE);
-  const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-  const endIdx = startIdx + ITEMS_PER_PAGE;
-  const currentDogs = dogs.slice(startIdx, endIdx);
+  const visibleDogs = dogs.slice(0, visibleCount);
+  const remaining = dogs.length - visibleDogs.length;
 
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
-      // Scroll to top
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+  if (dogs.length === 0) {
+    return <EmptyState icon="🐾" message="No hay perritos en esta categoría por ahora." />;
+  }
 
   return (
     <>
-      {currentDogs.length > 0 ? (
-        <>
-          <div className={`grid grid-cols-1 md2:grid-cols-2 lg:grid-cols-3 gap-5 md2:gap-6 ${ready ? "" : "opacity-0"}`}>
-            {currentDogs.map((dog) => (
-              <DogCard key={dog.id} dog={dog} />
-            ))}
-          </div>
-          {totalPages > 1 && (
-            <PaginationControls
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
-          )}
-        </>
-      ) : (
-        <EmptyState icon="🐾" message="No hay perritos en esta categoría por ahora." />
+      <div className={`grid grid-cols-1 md2:grid-cols-2 lg:grid-cols-3 gap-5 md2:gap-6 ${ready ? "" : "opacity-0"}`}>
+        {visibleDogs.map((dog) => (
+          <DogCard key={dog.id} dog={dog} />
+        ))}
+      </div>
+      {remaining > 0 && (
+        <div className="flex flex-col items-center gap-2 my-10">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + BATCH_SIZE)}
+            className="px-6 py-3 rounded-pill bg-teal text-white font-display font-extrabold hover:bg-teal-dark transition-colors cursor-pointer"
+          >
+            Cargar más perritos
+          </button>
+          <span className="text-text-muted text-sm font-bold">
+            Mostrando {visibleDogs.length} de {dogs.length}
+          </span>
+        </div>
       )}
     </>
   );

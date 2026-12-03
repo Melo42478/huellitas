@@ -22,11 +22,18 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://huellitasarcoiris.com"),
   title: "Huellitas Arcoíris — Adopción de perros",
-  description: "Grupo de rescate sin ánimo de lucro en Querétaro. Conoce nuestros perritos listos para encontrar un hogar de arcoíris.",
+  description: "Grupo de rescate sin fines de lucro en Querétaro. Conoce nuestros perritos listos para encontrar un hogar de arcoíris.",
   openGraph: {
     title: "Huellitas Arcoíris",
     description: "Adopta un perrito rescatado en Querétaro",
+    siteName: "Huellitas Arcoíris",
+    locale: "es_MX",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
   icons: {
     icon: [

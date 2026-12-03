@@ -26,7 +26,7 @@ export default async function GaleriaPage({ searchParams }: PageProps) {
         <FilterPills />
       </div>
 
-      <GaleriaClient dogs={dogs} />
+      <GaleriaClient key={filter} dogs={dogs} />
     </section>
   );
 }
